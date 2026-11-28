@@ -346,10 +346,10 @@ body.terms-open{overflow:hidden}
  <div class="wrap">
   <a class="brand" href="#top" aria-label="LYNQ home"><i class="wm" style="height:22px"></i></a>
   <nav class="links" aria-label="Main"><a href="#how">How it works</a><a href="#features">Features</a><a href="#uses">Use cases</a><a href="#security">Security</a><a href="#price">Price</a><a href="#faq">FAQ</a></nav>
-  <div class="top-cta"><a class="signin" data-signin href="https://profile.lynq.ph">Sign in</a><a class="btn sm pink" data-shop href="/shop/">Order now</a>
+  <div class="top-cta"><a class="signin" data-signin href="https://profile.lynq.ph">Sign in</a><a class="btn sm pink" data-shop href="/shop">Order now</a>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
  </div>
- <nav class="mobile-nav" id="mobileNav" aria-label="Mobile"><a href="#how">How it works</a><a href="#features">Features</a><a href="#uses">Use cases</a><a href="#security">Security</a><a href="#price">Price</a><a href="#faq">FAQ</a><a data-shop href="/shop/">Order now</a><a data-signin href="https://profile.lynq.ph">Sign in to your profile</a></nav>
+ <nav class="mobile-nav" id="mobileNav" aria-label="Mobile"><a href="#how">How it works</a><a href="#features">Features</a><a href="#uses">Use cases</a><a href="#security">Security</a><a href="#price">Price</a><a href="#faq">FAQ</a><a data-shop href="/shop">Order now</a><a data-signin href="https://profile.lynq.ph">Sign in to your profile</a></nav>
 </header>
 
 <main id="main">
@@ -359,7 +359,7 @@ body.terms-open{overflow:hidden}
    <span class="eyebrow">Made in Davao City</span>
    <h1>Share your profile with <em>a single tap.</em></h1>
    <p class="lead">LYNQ is a digital portfolio that puts everything about you on one page: your links, work, contact details, payment QR and business offers. Share it with a tap of your NFC card or with a link, on any phone, with no app to install.</p>
-   <div class="cta"><a class="btn pink" data-shop href="/shop/">Order now</a><button type="button" class="btn ghost" onclick="openCheck()">Check phone compatibility</button></div>
+   <div class="cta"><a class="btn pink" data-shop href="/shop">Order now</a><button type="button" class="btn ghost" onclick="openCheck()">Check phone compatibility</button></div>
    <p class="plain">₱250 one time &nbsp;·&nbsp; No subscription &nbsp;·&nbsp; iPhone and Android</p>
   </div>
   <div class="stage">
@@ -501,7 +501,7 @@ body.terms-open{overflow:hidden}
 <section id="price" class="dark">
  <div class="wrap price-grid">
   <div class="rv"><h2>One card. One price.</h2><p class="sub">Pay once. Your page stays online with no renewals or subscription fees.</p>
-   <div class="cta" style="margin:0"><a class="btn pink" data-shop href="/shop/">Order now</a><button type="button" class="btn ghost" onclick="openCheck()">Check phone compatibility</button></div>
+   <div class="cta" style="margin:0"><a class="btn pink" data-shop href="/shop">Order now</a><button type="button" class="btn ghost" onclick="openCheck()">Check phone compatibility</button></div>
    <p class="order">Pay with GCash. Delivery nationwide. Free shipping in Mindanao and on orders of 5 cards or more. Questions? Contact us at <span class="js-contact">[YOUR CONTACT HERE]</span>.</p></div>
   <div class="ticket rv"><small>PHYSICAL NFC CARD</small><div class="big">₱250 <span>one time</span></div>
    <ul><li>Page edits <b>Anytime</b></li><li>Subscription fee <b>₱0 (lifetime hosting)</b></li><li>Chip standard <b>ISO/IEC 14443</b></li><li>Phones <b>iOS &amp; Android</b></li></ul></div>
@@ -714,7 +714,7 @@ if (window.matchMedia('(hover: hover)').matches) {
 try {
   /* referral link: lynq.ph/?ref=CODE is remembered and carried to the shop */
   try{var rf=new URLSearchParams(location.search).get('ref');if(rf){localStorage.setItem('lynq_ref',rf.slice(0,12));}rf=rf||localStorage.getItem('lynq_ref');
-    if(rf)document.querySelectorAll('[data-shop]').forEach(function(a){a.href='/shop/?ref='+encodeURIComponent(rf)});}catch(e){}
+    if(rf)document.querySelectorAll('[data-shop]').forEach(function(a){a.href='/shop?ref='+encodeURIComponent(rf)});}catch(e){}
   if (/(?:^|; )lynq_in=1(?:;|$)/.test(document.cookie)) document.querySelectorAll('[data-signin]').forEach(a => { a.textContent = 'Go to your profile'; });
 } catch (e) {}
 
