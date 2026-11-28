@@ -240,6 +240,8 @@ footer{background:var(--night);color:rgba(255,255,255,.62);border-top:1px solid 
 .foot p{max-width:22rem}
 .foot h4{font-family:var(--mono);font-weight:500;font-size:11.5px;color:rgba(255,255,255,.45);margin-bottom:14px}
 .foot a{display:block;color:rgba(255,255,255,.78);text-decoration:none;padding:5px 0}.foot a:hover{color:#fff}
+.follow{margin-top:18px;color:var(--mut);font-size:15px}.follow a{color:var(--pinkd);font-weight:600;text-decoration:none}.follow a:hover{text-decoration:underline}
+.soc{display:flex;gap:10px;margin-top:14px}.soc a{display:inline-flex!important;width:38px;height:38px;border:1px solid var(--lined);border-radius:10px;align-items:center;justify-content:center;padding:0!important}.soc a:hover{border-color:var(--pinkl);color:var(--pinkl)}.soc svg{width:19px;height:19px}
 .legalrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:13.5px}
 .legalrow .fl{display:flex;gap:20px}
 .legalrow a{color:rgba(255,255,255,.7);text-decoration:none}.legalrow a:hover{color:#fff}
@@ -340,7 +342,7 @@ body.terms-open{overflow:hidden}
 @media (max-width:420px){.themes{gap:10px}.top .wrap{gap:12px}.top-cta .btn{padding:9px 13px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LYNQ","alternateName":"LYNQ Systems","url":"https://lynq.ph/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LYNQ","alternateName":"LYNQ Systems","url":"https://lynq.ph/","sameAs":["https://www.facebook.com/lynq.ph","https://www.instagram.com/lynq.ph/"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -451,7 +453,7 @@ body.terms-open{overflow:hidden}
 <section id="security" class="dark">
  <div class="wrap">
   <div class="head rv"><h2>If a card is lost, you stay in control</h2><p>Your card links to a page that only you can edit. If the card goes missing, you can disable it and ask us to remove the data tied to it.</p></div>
-  <div class="alert rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div><div><h3>Report a lost card</h3><p>Report it as soon as possible. After we verify that the card is yours, we will remove the information attached to your card and in our database as quickly as we can.</p></div></div>
+  <div class="alert rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div><div><h3>Report a lost card</h3><p>Report it as soon as possible. After we verify that the card is yours, we will remove the information linked to your card from our systems as quickly as we can.</p></div></div>
   <div class="sec">
    <div class="it rv"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg><h3>Disable it yourself</h3><p>Sign in, open My cards and turn the lost card off in one tap. It stops opening your page, and you can switch it back on if you find it.</p></div>
    <div class="it rv"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Restricted editing</h3><p>Only the Google account that claimed the card can change your page. The page links to your accounts but never stores your passwords.</p></div>
@@ -461,7 +463,7 @@ body.terms-open{overflow:hidden}
   <details class="more">
       <summary><span>Your data and privacy<small>Your profile is stored online and shown to anyone who taps your card.</small></span></summary>
       <div class="in terms-doc">
-        <p><b>What is stored:</b> Your profile information and images, links and payment QR image, card and profile IDs, visitor notes and available email addresses, support and deletion requests, a record that you accepted the Terms, and security or technical data. It is stored in our cloud database, and the chip on your card only holds a link with your card ID. We do not receive or store your Google password.</p>
+        <p><b>What is stored:</b> Your profile information and images, links and payment QR image, card and profile IDs, visitor notes and available email addresses, support and deletion requests, a record that you accepted the Terms, and security or technical data. It is stored securely online, and the chip on your card only holds a link with your card ID. We do not receive or store your Google password.</p>
         <p><b>Who can see it:</b> Anything you publish on your profile is public to anyone who taps your card or opens its link. Our developers do not routinely review profiles or inbox notes. Technical access is limited to running, supporting, securing and investigating the service, or complying with the law.</p>
         <p><b>Where it is processed:</b> Through Supabase, Cloudflare and Google services, which may handle data outside the Philippines. LYNQ remains accountable for appropriate safeguards.</p>
         <p><b>Your rights:</b> We process personal data under the Philippine Data Privacy Act of 2012 (Republic Act 10173). You may be informed, object, access, correct, erase or block your data, claim damages, request portability where it applies, and complain to the National Privacy Commission. To use these rights, use the <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rexbelli.dev@gmail.com&su=LYNQ%20inquiry" target="_blank" rel="noopener">Contact us</a> button.</p>
@@ -505,6 +507,7 @@ body.terms-open{overflow:hidden}
  <div class="wrap">
   <div class="head rv"><h2>Join the LYNQ community</h2><p>Meet other LYNQ users, ask questions, share how you use your profile and hear about updates first.</p></div>
   <div class="cta rv" style="margin:0"><a class="btn pink" href="https://m.me/cm/o9AXOlYLAw4_DUXC/" target="_blank" rel="noopener">Join the community</a><a class="btn line" href="https://mail.google.com/mail/?view=cm&fs=1&to=rexbelli.dev@gmail.com&su=LYNQ%20inquiry" target="_blank" rel="noopener">Contact us</a></div>
+  <p class="follow rv">Follow us: <a href="https://www.facebook.com/lynq.ph" target="_blank" rel="noopener">Facebook</a> &nbsp;&middot;&nbsp; <a href="https://www.instagram.com/lynq.ph/" target="_blank" rel="noopener">Instagram</a></p>
  </div>
 </section>
 
@@ -664,7 +667,7 @@ body.terms-open{overflow:hidden}
 
 <footer><div class="wrap">
  <div class="foot">
-  <div><i class="wm"></i><p>NFC profile cards, made in Davao City.</p></div>
+  <div><i class="wm"></i><p>NFC profile cards, made in Davao City.</p><div class="soc"><a href="https://www.facebook.com/lynq.ph" target="_blank" rel="noopener" aria-label="LYNQ on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21z"/></svg></a><a href="https://www.instagram.com/lynq.ph/" target="_blank" rel="noopener" aria-label="LYNQ on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a></div></div>
   <div><h4>Product</h4><a href="#how">How it works</a><a href="#features">Features</a><a href="#price">Pricing</a><a href="#faq">FAQ</a><a href="#community">Community</a></div>
   <div><h4>Account</h4><a data-signin href="https://profile.lynq.ph">Sign in to your profile</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=rexbelli.dev@gmail.com&su=LYNQ%20inquiry" target="_blank" rel="noopener">Contact us</a></div>
  </div>
