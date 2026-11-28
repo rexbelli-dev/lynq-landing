@@ -343,6 +343,14 @@ body.terms-open{overflow:hidden}
 }
 @media (max-width:420px){.themes{gap:10px}.top .wrap{gap:12px}.top-cta .btn{padding:9px 13px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+
+/* customer reviews (only shows when there are approved reviews) */
+#reviews[hidden]{display:none!important}
+.rvsum{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-top:10px;font-weight:600;color:var(--ink)}
+.rvstars{display:inline-flex;gap:2px;vertical-align:middle}.rvstars svg{width:18px;height:18px;fill:#E3E0E2}.rvstars svg.on{fill:#F5B301}
+.rvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:30px}
+.rvc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.rvc p{color:var(--ink);font-size:15.5px;white-space:pre-line}.rvc small{color:var(--mut);font-size:13px;margin-top:auto}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LYNQ","alternateName":"LYNQ Systems","url":"https://lynq.ph/","sameAs":["https://www.facebook.com/lynq.ph","https://www.instagram.com/lynq.ph/"]}</script>
 </head>
@@ -503,6 +511,13 @@ body.terms-open{overflow:hidden}
    <details><summary>Can I delete notifications or my profile?</summary><div class="ans">Yes. You can delete notifications one by one or clear them all from the bell, and you can delete your profile from your account at any time.</div></details>
    <details><summary>Why does Sign In sometimes not work?</summary><div class="ans">Apps such as Messenger and Facebook open links in an in-app browser that can block Google sign-in. Open the menu in the top right corner and choose “Open in Chrome” or “Open in Safari”, or paste the card link into a private browser tab.</div></details>
   </div>
+ </div>
+</section>
+
+<section id="reviews" hidden>
+ <div class="wrap">
+  <div class="head"><h2>What our customers say</h2><div class="rvsum" id="rvSum"></div></div>
+  <div class="rvgrid" id="rvGrid"></div>
  </div>
 </section>
 
@@ -1063,6 +1078,25 @@ document.getElementById('termsPopupBody').innerHTML = document.getElementById('t
 if (window.matchMedia('(min-width: 701px)').matches) {
   const f = document.getElementById('featureDetails'); if (f) f.open = true;
 }
+</script>
+<script>
+/* approved customer reviews */
+(function(){
+  var U='https://cmiuramqfgwyumniedfv.supabase.co',K='sb_publishable_yegka1PYoQm-U1dpEJJJHA_qbb1ujc6';
+  var P='<path d="M12 2.5l2.95 6.1 6.7.9-4.9 4.6 1.25 6.6L12 17.5l-6 3.2 1.25-6.6-4.9-4.6 6.7-.9z"/>';
+  function stars(n){var w=document.createElement('span');w.className='rvstars';w.setAttribute('role','img');w.setAttribute('aria-label',n+' out of 5 stars');
+    for(var i=1;i<=5;i++){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');if(i<=Math.round(n))s.setAttribute('class','on');s.innerHTML=P;w.appendChild(s)}return w}
+  fetch(U+'/rest/v1/rpc/public_reviews',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:JSON.stringify({p_limit:12})})
+  .then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d||!d.items||!d.items.length)return;
+    var sum=document.getElementById('rvSum');sum.appendChild(stars(d.avg));var t=document.createElement('span');t.textContent=d.avg+' out of 5 · '+d.count+' review'+(d.count>1?'s':'');sum.appendChild(t);
+    var g=document.getElementById('rvGrid');
+    d.items.forEach(function(it){var c=document.createElement('div');c.className='rvc';c.appendChild(stars(it.rating));
+      if(it.comment){var p=document.createElement('p');p.textContent=it.comment;c.appendChild(p)}
+      var sm=document.createElement('small');sm.textContent=it.name||'LYNQ user';c.appendChild(sm);g.appendChild(c)});
+    document.getElementById('reviews').hidden=false;
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>
