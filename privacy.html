@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Privacy Policy | LYNQ</title>
+<meta name="description" content="How LYNQ collects, uses, stores and deletes your data, including Google sign-in data.">
+<link rel="canonical" href="https://lynq.ph/privacy">
+<meta name="theme-color" content="#09090C">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+:root{
+ --night:#09090C;--night2:#111117;--night3:#191922;--bg:#F6F6F3;--card:#fff;--ink:#0D0D12;--mut:#575762;--line:#E2E2DC;--lined:rgba(255,255,255,.11);
+ --pink:#D6248F;--pinkd:#B31A76;--pinkl:#FF5CB8;--soft:#FBE8F3;--ok:#157a3c;--no:#c62828;--warn:#b86e00;--r:14px;
+ --disp:'Inter Tight','Inter',system-ui,-apple-system,Segoe UI,sans-serif;--body:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;--mono:var(--body)}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--disp);line-height:1.12;letter-spacing:-.02em;font-weight:600}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+.wm{display:inline-block;aspect-ratio:364/72;background:currentColor;-webkit-mask:url(assets/lynq-wordmark.webp) center/contain no-repeat;mask:url(assets/lynq-wordmark.webp) center/contain no-repeat;vertical-align:middle;flex:none}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:2000}.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--pinkl);outline-offset:3px;border-radius:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;font-size:15px;line-height:1;padding:14px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn.pink{background:var(--pink);color:#fff;box-shadow:0 8px 24px -8px rgba(214,36,143,.7)}
+.btn.pink:hover{background:#e22a9c}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn.line{background:#fff;color:var(--ink);border-color:var(--line)}.btn.line:hover{border-color:var(--ink)}
+.btn.sm{padding:10px 16px;font-size:14px}
+
+/* header */
+.top{position:sticky;top:0;z-index:100;background:rgba(9,9,12,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--lined);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;color:#fff;text-decoration:none}
+.links{display:flex;gap:26px;margin-left:12px;flex:1}
+.links a{font-size:14.5px;font-weight:500;color:rgba(255,255,255,.72);text-decoration:none;transition:color .15s}
+.links a:hover{color:#fff}
+.top-cta{display:flex;align-items:center;gap:10px}
+.top-cta .signin{font-size:14.5px;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;padding:8px 6px}
+.top-cta .signin:hover{color:#fff}
+.menu-btn{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--lined);background:transparent;color:#fff;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn svg{width:20px;height:20px}
+.mobile-nav{display:none}
+
+/* footer */
+footer{background:var(--night);color:rgba(255,255,255,.62);border-top:1px solid var(--lined);padding:56px 0 40px;font-size:14.5px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid var(--lined)}
+.foot .wm{height:22px;color:#fff;margin-bottom:14px}
+.foot p{max-width:22rem}
+.foot h4{font-family:var(--mono);font-weight:500;font-size:11.5px;color:rgba(255,255,255,.45);margin-bottom:14px}
+.foot a{display:block;color:rgba(255,255,255,.78);text-decoration:none;padding:5px 0}.foot a:hover{color:#fff}
+.legalrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:13.5px}
+.legalrow .fl{display:flex;gap:20px}
+.legalrow a{color:rgba(255,255,255,.7);text-decoration:none}.legalrow a:hover{color:#fff}
+
+
+.top{position:sticky}
+.top .wrap{justify-content:space-between}
+main{background:var(--bg)}
+.doc{max-width:820px;padding-top:64px;padding-bottom:96px}
+.doc h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.03em;margin-bottom:6px}
+.doc .upd{font-size:14px;color:var(--mut);margin-bottom:28px}
+.doc h2{font-size:26px;margin:44px 0 12px;padding-top:28px;border-top:1px solid var(--line)}
+.doc h3{font-size:18px;margin:26px 0 8px}
+.doc h4{font-size:14px;margin:14px 0 4px;color:var(--pinkd);font-family:var(--body);font-weight:600}
+.doc p{color:var(--mut);font-size:16px;margin:0 0 12px;line-height:1.75}
+.doc b{color:var(--ink);font-weight:600}
+.doc ul,.doc ol{margin:6px 0 14px 22px;color:var(--mut)}
+.doc li{margin:4px 0;line-height:1.7}
+.doc a{color:var(--pinkd)}
+.doc .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:12px 0 8px}
+.doc .box p:last-child{margin-bottom:0}
+footer .wrap>span,footer .wrap{font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer{padding:36px 0}
+footer .fl{display:flex;gap:20px}footer .fl a{color:rgba(255,255,255,.75);text-decoration:none}footer .fl a:hover{color:#fff}
+@media (max-width:760px){.doc{padding-top:40px;padding-bottom:64px}.doc h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="LYNQ home"><i class="wm" style="height:22px"></i></a><a class="btn sm ghost" href="/">Back to lynq.ph</a></div></header>
+<main><div class="wrap doc"><h1>Privacy Policy</h1><p class="upd">Last updated November 28, 2026</p>
+<p>LYNQ makes NFC cards that open a personal page on any phone. This policy explains what information LYNQ collects through <b>lynq.ph</b> and <b>profile.lynq.ph</b>, how it is used and stored, and how you can have it deleted. LYNQ Systems is operated in Davao City, Philippines, by Rex Belli R. Batenga, RCrim, with co-founders Jim Michael Z. Acman and Maverick Jasper Pigao.</p>
+<h2>Google account data</h2>
+<div class="box"><p><b>What we access.</b> When you tap Continue with Google, LYNQ receives your <b>name and email address</b> (and your Google profile picture, if Google provides it). We do not ask for anything else. LYNQ does not read your Gmail, Google Drive, contacts, calendar or any other Google service.</p>
+<p><b>How we use it.</b> Only to sign you in, link a LYNQ card to your account so that only you can edit your page, show your name and email to LYNQ staff who support your card, and contact you about your card or a support request.</p>
+<p><b>How it is stored.</b> In LYNQ’s database and file storage hosted on Supabase, protected by access rules so that you can only change your own data. Google never gives LYNQ your password.</p>
+<p><b>What we never do.</b> LYNQ does not sell your Google data, does not use it for advertising, and does not share it with anyone except the service providers that run LYNQ (Supabase, Cloudflare and Google), only as needed to operate the service, or where the law requires.</p></div>
+<h2>How to delete your data</h2>
+<div class="box"><p><b>In the app:</b> sign in at profile.lynq.ph, open the menu and choose Delete profile, or Delete account. Deleting a profile erases its text and uploaded photos. Deleting your account also removes your Google sign-in record from LYNQ and your saved LYNQ contacts, and unlinks all of your cards.</p>
+<p><b>By email:</b> write to <a href="mailto:rbrbatenga@gmail.com">rbrbatenga@gmail.com</a> from the email address on your account and ask for deletion. We will confirm once it is done. You can also remove LYNQ’s access in your Google Account settings under Security, Third-party apps and services.</p></div>
+<h2>Full policy</h2>
+<p>This policy follows the Philippine Data Privacy Act of 2012 (Republic Act No. 10173). It is also Section 9 of the <a href="/terms">LYNQ Terms of Service</a>.</p>
+<p><b>9.1 Applicable law.</b> LYNQ processes personal data under Republic Act No. 10173, its Implementing Rules and Regulations, applicable National Privacy Commission issuances, and other applicable law.</p>
+<p><b>9.2 Data processed.</b> Data may include Google sign-in identifiers and email address; Profile information; photos and images you upload (profile, cover, gallery, business items and payment QR), which are kept in file storage; links; Card and Profile IDs; visitor notes; contact details that visitors choose to share with a Profile Owner (name, social handles, phone number and a link); LYNQ contacts that a signed-in user saves; daily counts of taps and link clicks for each Card; a verified badge, where granted; support and deletion requests; acceptance records; staff action logs; and security or technical data.</p>
+<p><b>9.3 Purposes.</b> Data is used to authenticate and claim Cards, host and publish Profiles, deliver notes and shared contacts to Profile Owners, show simple statistics to Profile Owners, provide support, secure and troubleshoot the Platform, limit spam and misuse, prove acceptance, respond to rights requests, and comply with law.</p>
+<p><b>9.4 Public data.</b> Profile information selected for publication, including business information such as services or products, prices, status badges and booking, shop or message links, is visible to anyone who opens the URL or taps the Card.</p>
+<p><b>9.5 Administrative access.</b> LYNQ developers do not routinely review Profiles, inbox notes or shared contacts. Authorized LYNQ staff use a private admin page to see Card serial numbers and status, each Card owner's email address and Profile name, to open public Profiles, to generate, reset or block Cards, and to grant or remove verified badges. These staff actions are recorded in a log. Technical access must be limited to operating, supporting, securing, investigating, or complying with law.</p>
+<p><b>9.6 Cloud processing.</b> Data is presently processed through Supabase (database and file storage), Cloudflare, and Google services and may be handled outside the Philippines. LYNQ remains accountable for appropriate safeguards. See Republic Act No. 10173, Sections 11-14 and 20-21; IRR, Rules IV-VI.</p>
+<p><b>9.7 Your rights.</b> Subject to lawful conditions, you may be informed, object, access, correct, erase or block, obtain damages, request portability where applicable, and complain to the National Privacy Commission. See Republic Act No. 10173, Sections 16-18; IRR, Rules VIII-IX.</p>
+<p><b>9.8 Browser storage.</b> LYNQ uses your browser's local and session storage to keep you signed in, remember that you accepted these Terms, remember your theme, keep an offline copy of Profiles you opened on that device, and time anti-spam limits. Fonts are loaded from Google Fonts. LYNQ does not use advertising or cross-site tracking cookies. Any non-essential tracking must be separately disclosed.</p>
+<p><b>9.9 Statistics.</b> LYNQ counts taps and link clicks for each Card per day so Profile Owners can see simple statistics. Taps and clicks by the Profile Owner and by LYNQ staff are not counted. Counts are not linked to the identity of the visitor.</p>
+<p><b>9.10 Spam limits.</b> To protect inboxes, LYNQ limits how many notes and shared contacts a single Card can receive per hour and per day. Submissions above the limit are rejected.</p>
+<p><b>9.11 Retention and deletion.</b> A Profile Owner can delete their Profile or their whole account from the menu at any time. Deleting a Profile erases its text and uploaded photos. Deleting an account also removes the Google sign-in record from LYNQ and the user's saved LYNQ contacts, and unlinks all of the user's Cards. When a Card is unlinked, reset or removed from an account, its notes, shared contacts and tap statistics are erased. Staff action logs may be kept for security and accountability. Data already viewed, copied or shared by others may remain outside LYNQ's control.</p>
+<p><b>9.12 Support reports.</b> If you send a report through the website, LYNQ stores your message, any image you attach, the Card code you select, your name and email address, and the status and replies, so that staff can help you. Staff can see this information in the admin page and may open or change the affected Card (for example reset or block it). Staff may also receive an email notice that a report was sent. Reports, images and notifications are deleted when you delete your account.</p>
+<p><b>9.13 Referral codes and QR codes.</b> Each Profile has a referral code. It is added to the &ldquo;Get your own LYNQ card&rdquo; link shown on your public Profile so that LYNQ can tell which Profile led to a request. QR codes are created on your device from your Profile link and are not stored by LYNQ.</p>
+<h3>Contact LYNQ</h3>
+<p><b>Email:</b> rbrbatenga@gmail.com</p>
+<p>Use these contact details for support, complaints, lost Cards, privacy requests, correction, or deletion.</p>
+<h2>Contact</h2><p>Email <a href="mailto:rbrbatenga@gmail.com">rbrbatenga@gmail.com</a>. You may also complain to the National Privacy Commission of the Philippines.</p></div></main>
+<footer><div class="wrap"><span>&copy; 2026 LYNQ Systems. All rights reserved.</span><span class="fl"><a href="/">Home</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></span></div></footer>
+</body>
+</html>
