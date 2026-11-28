@@ -45,7 +45,7 @@ img,svg{max-width:100%}
 .links{display:flex;gap:26px;margin-left:12px;flex:1}
 .links a{font-size:14.5px;font-weight:500;color:rgba(255,255,255,.72);text-decoration:none;transition:color .15s}
 .links a:hover{color:#fff}
-.top-cta{display:flex;align-items:center;gap:10px}
+.top-cta{display:flex;align-items:center;gap:10px;margin-left:auto}
 .top-cta .signin{font-size:14.5px;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;padding:8px 6px}
 .top-cta .signin:hover{color:#fff}
 .menu-btn{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--lined);background:transparent;color:#fff;cursor:pointer;align-items:center;justify-content:center}
@@ -56,6 +56,8 @@ img,svg{max-width:100%}
 .hero{position:relative;background:linear-gradient(180deg,#0B0B0F,#09090C);color:#fff;overflow:hidden;isolation:isolate}
 .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-top:76px;padding-bottom:84px}
 .eyebrow{display:block;font-size:15px;font-weight:500;color:rgba(255,255,255,.62)}
+.hero-logo{display:block;width:clamp(120px,34vw,176px);height:auto;margin:0 0 4px}
+.where{display:flex;align-items:center;gap:6px;margin:12px 0 22px;font-size:13px;font-weight:500;color:rgba(255,255,255,.55)}.where svg{width:14px;height:14px;flex:none}
 .hero h1{font-size:clamp(36px,4.7vw,62px);margin:22px 0 20px;letter-spacing:-.035em;font-weight:600}
 .hero h1 em{font-style:normal;color:var(--pinkl)}
 .lead{font-size:clamp(16.5px,1.5vw,19px);color:rgba(255,255,255,.72);max-width:34rem}
@@ -360,8 +362,9 @@ body.terms-open{overflow:hidden}
 <section class="hero" id="top" style="padding:0">
  <div class="wrap">
   <div class="hero-copy">
-   <span class="eyebrow">Made in Davao City</span>
+   <img class="hero-logo" src="/assets/lynq-wordmark-white.webp" alt="LYNQ" width="364" height="72">
    <h1>Your whole profile, <em>one tap away.</em></h1>
+   <p class="where"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Davao City, Philippines</p>
    <p class="lead">LYNQ gives you one profile page for your links, work, contact details, payment QR and business offers. Share it with a tap of your NFC card or with a link. The other person needs no app, and you can edit your page from any phone or computer.</p>
    <div class="cta"><a class="btn pink" data-shop href="/shop">Order now</a><button type="button" class="btn ghost" onclick="openCheck()">Check phone compatibility</button></div>
    <p class="plain">₱250 one time &nbsp;·&nbsp; No subscription &nbsp;·&nbsp; iPhone and Android</p>
