@@ -4,15 +4,20 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const peso=n=>'₱'+Number(n).toLocaleString('en-PH');
 const sb=window.supabase.createClient(SHOP.SUPABASE_URL,SHOP.SUPABASE_KEY);
+const sbMain=SHOP.SUPABASE_URL===SHOP.MAIN_URL?sb:window.supabase.createClient(SHOP.MAIN_URL,SHOP.MAIN_KEY);   // referral codes live with the cards
 let cfg={...SHOP.DEFAULTS};
 const MIND=['090000000','100000000','110000000','120000000','160000000','190000000'];
 const REGIONS=[['130000000','NCR - National Capital Region'],['140000000','CAR - Cordillera'],['010000000','Region I - Ilocos'],['020000000','Region II - Cagayan Valley'],['030000000','Region III - Central Luzon'],['040000000','Region IV-A - CALABARZON'],['170000000','Region IV-B - MIMAROPA'],['050000000','Region V - Bicol'],['060000000','Region VI - Western Visayas'],['070000000','Region VII - Central Visayas'],['080000000','Region VIII - Eastern Visayas'],['090000000','Region IX - Zamboanga Peninsula'],['100000000','Region X - Northern Mindanao'],['110000000','Region XI - Davao Region'],['120000000','Region XII - SOCCSKSARGEN'],['160000000','Region XIII - Caraga'],['190000000','BARMM - Bangsamoro']];
 const num=k=>Number(cfg[k])||0;
 
 /* ---------- cart (saved in this browser) ---------- */
-let cart={items:{},custom:0};
+let cart={items:{},custom:0,plan:'student_pro'};
 try{const c=JSON.parse(localStorage.getItem('lynq_cart')||'null');if(c&&c.items)cart=c}catch(_e){}
+if(!cart.plan)cart.plan='student_pro';
 const save=()=>{try{localStorage.setItem('lynq_cart',JSON.stringify(cart))}catch(_e){}};
+const PLANS=[['student_pro','Basic','For students and young professionals'],['business','Business','For shops, freelancers and small businesses'],['premium','Premium','The most links, custom colors and everything in Business']];
+const planAdd=p=>p==='business'?num('plan_business_add'):p==='premium'?num('plan_premium_add'):0;
+const planName=p=>(PLANS.find(x=>x[0]===p)||PLANS[0])[1];
 const totalQty=()=>cart.custom||Object.values(cart.items).reduce((a,b)=>a+b,0);
 let ref={code:'',ok:false,off:0,at:null};
 let addr={rc:'',provs:[],cities:[],brgys:[],pCode:'',cCode:''};
@@ -22,7 +27,7 @@ const regionCode=()=>$('region').value;
 const isDavaoCity=c=>{c=String(c||'').toLowerCase();return c.includes('davao city')||c.includes('city of davao')};
 function zone(){const rc=regionCode();if(!rc)return '';if(rc==='110000000'&&isDavaoCity($('city').value))return 'davao';return MIND.includes(rc)?'mind':'far'}
 function calc(){
-  const q=totalQty(),custom=cart.custom>0,unit=custom?num('custom_price'):num('price'),sub=unit*q;
+  const q=totalQty(),custom=cart.custom>0,unit=(custom?num('custom_price'):num('price'))+planAdd(cart.plan),sub=unit*q;
   const z=zone(),known=!!z;
   let ship=0,disc=0;
   if(z==='davao'){ship=num('ship_davao');if(q>=num('ship_davao_free_qty'))disc=ship}
@@ -31,7 +36,7 @@ function calc(){
   return{q,custom,unit,sub,ship,disc,rd,known,z,total:Math.max(0,sub+ship-disc-rd)};
 }
 function rows(c){
-  let h=`<div class="sr"><span>Cards (${c.q} &times; ${peso(c.unit)})</span><span>${peso(c.sub)}</span></div>`;
+  let h=`<div class="sr"><span>Cards (${c.q} &times; ${peso(c.unit)}${cart.plan&&cart.plan!=='student_pro'?', '+planName(cart.plan)+' plan':''})</span><span>${peso(c.sub)}</span></div>`;
   if(!c.known)h+=`<div class="sr"><span>Shipping</span><span>Pick your region</span></div>`;
   else{h+=`<div class="sr"><span>Shipping${c.z==='davao'?' (Davao City)':c.z==='mind'?' (Mindanao)':''}</span><span>${peso(c.ship)}</span></div>`;if(c.disc)h+=`<div class="sr g"><span>${c.disc>=c.ship?'Free shipping':'Shipping discount'}</span><span>-${peso(c.disc)}</span></div>`}
   if(c.rd)h+=`<div class="sr g"><span>Referral code</span><span>-${peso(c.rd)}</span></div>`;
@@ -87,7 +92,7 @@ function setQty(id,d){
 function removeLine(id){if(id==='custom')cart.custom=0;else delete cart.items[id];save();upd()}
 function lineList(edit){
   const L=cart.custom?[{id:'custom',name:CUSTOM.name,img:CUSTOM.image,q:cart.custom}]:Object.keys(cart.items).map(id=>({id,name:pname(id),img:pimg(id),q:cart.items[id]}));
-  return L.map(l=>`<div class="ln"><img src="${esc(l.img)}" alt=""><div class="nm">${esc(l.name)}<small>${peso(l.id==='custom'?num('custom_price'):num('price'))} each</small></div>${edit?`<div class="step"><button type="button" data-d="-1" data-id="${esc(l.id)}">&minus;</button><span>${l.q}</span><button type="button" data-d="1" data-id="${esc(l.id)}">+</button></div><button class="rm" type="button" data-rm="${esc(l.id)}" aria-label="Remove">&times;</button>`:`<b>&times;${l.q}</b>`}</div>`).join('');
+  return L.map(l=>`<div class="ln"><img src="${esc(l.img)}" alt=""><div class="nm">${esc(l.name)}<small>${peso((l.id==='custom'?num('custom_price'):num('price'))+planAdd(cart.plan))} each</small></div>${edit?`<div class="step"><button type="button" data-d="-1" data-id="${esc(l.id)}">&minus;</button><span>${l.q}</span><button type="button" data-d="1" data-id="${esc(l.id)}">+</button></div><button class="rm" type="button" data-rm="${esc(l.id)}" aria-label="Remove">&times;</button>`:`<b>&times;${l.q}</b>`}</div>`).join('');
 }
 function upd(){
   const q=totalQty();$('cartN').textContent=q;
@@ -107,6 +112,7 @@ function goCheckout(){
 function drawCheckout(){
   const c=calc();
   $('lines').innerHTML=lineList(false);
+  $('planPick').innerHTML=PLANS.map(p=>{const price=(c.custom?num('custom_price'):num('price'))+planAdd(p[0]);return `<label class="plopt${cart.plan===p[0]?' on':''}"><input type="radio" name="plan" value="${p[0]}"${cart.plan===p[0]?' checked':''}><span><b>${p[1]}</b><small>${esc(p[2])}</small></span><em>${peso(price)}</em></label>`}).join('');
   $('customBox').hidden=!c.custom;
   $('emailLbl').textContent=c.custom?'Email (required for customized orders)':'Email (optional)';
   $('sum').innerHTML=rows(c)+nudge(c);
@@ -159,7 +165,7 @@ async function applyRef(){
   const code=$('ref').value.trim().toUpperCase();
   if(!code){ref={code:'',ok:false,off:0,at:null};$('refMsg').textContent='';$('refMsg').className='hint';drawCheckout();return}
   $('refBtn').disabled=true;
-  try{const{data,error}=await sb.rpc('check_referral',{p_code:code});if(error)throw error;
+  try{const{data,error}=await sbMain.rpc('check_referral',{p_code:code});if(error)throw error;
     if(data&&data.ok){ref={code,ok:true,off:Number(data.off)||num('referral_off'),at:new Date().toISOString()};$('refMsg').textContent='Code applied. '+peso(ref.off)+' off your order.';$('refMsg').className='hint ok'}
     else{ref={code:'',ok:false,off:0,at:null};$('refMsg').textContent='That code was not found. Please check it and try again.';$('refMsg').className='hint no'}
   }catch(_e){$('refMsg').textContent='Could not check the code right now. Please try again.';$('refMsg').className='hint no'}
@@ -217,9 +223,9 @@ async function place(e){
     const{data,error}=await sb.rpc('place_order',{p:{items,is_custom:c.custom,design_path:design,design_notes:$('designNotes').value.trim(),
       full_name:$('name').value.trim(),phone:$('phone').value.trim(),email:em,region_code:regionCode(),region:$('region').selectedOptions[0].textContent,
       province:$('province').value.trim(),city:$('city').value.trim(),barangay:$('brgy').value.trim(),street:$('street').value.trim(),postal_code:zip,
-      payment_ref:$('payref').value.trim(),proof_path:proof,referral_code:ref.ok?ref.code:'',referral_applied_at:ref.ok?ref.at:''}});
+      payment_ref:$('payref').value.trim(),proof_path:proof,plan:cart.plan||'student_pro',referral_code:ref.ok?ref.code:'',referral_applied_at:ref.ok?ref.at:''}});
     if(error)throw new Error(error.message.replace(/^.*?:\s*/,''));
-    cart={items:{},custom:0};save();try{localStorage.removeItem('lynq_ref')}catch(_e){}
+    cart={items:{},custom:0,plan:'student_pro'};save();try{localStorage.removeItem('lynq_ref')}catch(_e){}
     $('doneNo').textContent=data.order_no;$('doneTotal').textContent=peso(data.total);$('doneCustom').hidden=!c.custom;
     $('doneSum').innerHTML=rows({q:data.qty,unit:data.subtotal/data.qty,sub:data.subtotal,known:true,z:data.zone,ship:data.shipping,disc:data.shipping_discount,rd:data.referral_discount,total:data.total});
     $('doneMsg').href=SHOP.CONTACT_URL;upd();show('vDone');
@@ -249,6 +255,7 @@ $('cartBtn').onclick=openCart;$('closeCart').onclick=closeCart;$('dim').onclick=
 $('backShop').onclick=()=>show('vShop');
 $('region').onchange=onRegion;$('province').addEventListener('input',onProvince);$('city').addEventListener('input',onCity);
 $('zip').addEventListener('input',()=>{$('zip').dataset.auto=''});
+$('planPick').addEventListener('change',e=>{if(e.target.name==='plan'){cart.plan=e.target.value;save();drawCheckout();upd()}});
 $('refBtn').onclick=applyRef;$('form').addEventListener('submit',place);
 picker('designFile','designTxt','designPrev','Choose your design image');picker('proofFile','proofTxt','proofPrev','Upload your payment screenshot');
 init();
