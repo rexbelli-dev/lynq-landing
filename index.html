@@ -43,8 +43,9 @@ img,svg{max-width:100%}
 .top .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .brand{display:flex;align-items:center;color:#fff;text-decoration:none;flex:none}
 .brand-logo{display:block;height:22px;width:auto}
-.links{display:flex;gap:26px;margin-left:12px;flex:1}
-.links a{font-size:14.5px;font-weight:500;color:rgba(255,255,255,.72);text-decoration:none;transition:color .15s}
+.links{display:flex;gap:26px;margin-left:12px;flex:1;min-width:0}
+@media(max-width:1180px){.links{gap:16px;margin-left:4px}.links a{font-size:13.5px}}
+.links a{white-space:nowrap;font-size:14.5px;font-weight:500;color:rgba(255,255,255,.72);text-decoration:none;transition:color .15s}
 .links a:hover{color:#fff}
 .top-cta{display:flex;align-items:center;gap:10px;margin-left:auto}
 .top-cta .signin{font-size:14.5px;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;padding:8px 6px}
@@ -322,6 +323,9 @@ body.terms-open{overflow:hidden}
 .ex-vis{position:relative;border-radius:26px;background:linear-gradient(160deg,#16161d,#09090C);padding:30px 26px;min-height:300px;display:grid;place-items:center;overflow:hidden;box-shadow:0 30px 60px -34px rgba(9,9,12,.7)}
 .ex-vis::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 260px at 80% -10%,rgba(214,36,143,.45),transparent 70%)}
 .ex-vis>*{position:relative}
+.shot{margin:0;width:100%;max-width:250px;border-radius:30px;border:6px solid #1b1b24;background:#000;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08)}
+.shot img{display:block;width:100%;height:auto}
+.ex-vis{padding:34px 26px}
 .mk{width:100%;max-width:300px;border-radius:22px;background:#fff;color:var(--ink);padding:20px 18px;box-shadow:0 24px 50px -22px rgba(0,0,0,.7);text-align:center}
 .mk .av{width:58px;height:58px;border-radius:50%;margin:-42px auto 8px;background:linear-gradient(135deg,var(--pink),var(--pinkd));border:4px solid #fff;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px}
 .mk .cv{height:46px;margin:-20px -18px 0;border-radius:22px 22px 0 0;background:linear-gradient(135deg,var(--pink),#09090C)}
@@ -496,9 +500,7 @@ body.terms-open{overflow:hidden}
     <p>When someone taps your card or scans your QR code, the first thing that opens is your personal page. It is the one place that holds your photo, your name, your links and your contact details, so you never have to spell out a username or hand over a paper card.</p>
     <p>You decide how it looks. Pick a theme or your own accent color, add a cover photo, and choose a list or grid for your links. Anything you leave empty simply does not show.</p>
     <ul><li>Opens in the browser. The other person needs no app and no account.</li><li>One page for your Instagram, Facebook, TikTok, website and more.</li><li>A Save contact button puts your details straight into their phone.</li></ul></div>
-   <div class="ex-vis"><div class="mk"><div class="cv"></div><div class="av">RB</div><b>Rex Belli</b><small>Founder · Davao City</small>
-    <div class="btnrow"><span>Save</span><span>Call</span><span>Email</span></div>
-    <div class="pl"><i></i>Instagram<em>›</em></div><div class="pl"><i></i>Facebook<em>›</em></div><div class="pl"><i></i>My website<em>›</em></div></div></div>
+   <div class="ex-vis"><figure class="shot"><img src="assets/ex-profile.webp" width="780" height="1560" loading="lazy" alt="A real LYNQ profile for Rex Belli with Save, Call and Email buttons, services and links"></figure></div>
   </div>
 
   <div class="ex flip rv">
@@ -506,8 +508,7 @@ body.terms-open{overflow:hidden}
     <p>Hold your NFC card to the back of a phone and your page opens. No Bluetooth, no pairing, nothing to install. If the other phone has no NFC, they can scan your QR code or open your link, and they land on the same page.</p>
     <p>Because the card only points to your page, it keeps working even after you change your job, your number or your links. You never need to print a new one.</p>
     <ul><li>Works on iPhone and most Android phones.</li><li>Your own QR code and link are ready to send in chat or print on a poster.</li><li>Lost the card? Switch it off in one tap from your account.</li></ul></div>
-   <div class="ex-vis"><div class="mk"><div class="qr"></div><b>Your LYNQ link</b><small>Scan, tap or open the link</small>
-    <div class="btnrow"><span>Copy link</span><span>Share</span></div></div></div>
+   <div class="ex-vis"><figure class="shot"><img src="assets/ex-share.webp" width="780" height="1720" loading="lazy" alt="The Share profile screen with a QR code and a Share button"></figure></div>
   </div>
 
   <div class="ex rv">
@@ -515,9 +516,7 @@ body.terms-open{overflow:hidden}
     <p>Selling something or offering a service? Switch on Business mode and list what you offer with prices and photos. Show whether you are open for orders, and add buttons so people can book, shop or message you right from your page.</p>
     <p>Add your GCash or Maya QR so customers can pay without asking you for account details.</p>
     <ul><li>Services and products with prices and up to three photos.</li><li>Booking, shop and message buttons, plus an Open badge.</li><li>Starter templates so you do not begin with a blank page.</li></ul></div>
-   <div class="ex-vis"><div class="mk wide"><b style="text-align:left">Services</b>
-    <div class="pl"><i></i>Haircut<em>₱150</em></div><div class="pl"><i></i>Hair color<em>₱600</em></div><div class="pl"><i></i>Home service<em>₱250</em></div>
-    <div class="btnrow"><span>Book now</span><span>Message</span></div></div></div>
+   <div class="ex-vis"><figure class="shot"><img src="assets/ex-business.webp" width="780" height="1720" loading="lazy" alt="A Business mode profile with an Open for orders badge, services with prices and a Book now button"></figure></div>
   </div>
 
   <div class="ex flip rv">
@@ -525,9 +524,7 @@ body.terms-open{overflow:hidden}
     <p>Your account shows how many times your card was tapped and which links people open most, so you know what is working. Taps from you and from LYNQ staff are not counted.</p>
     <p>Visitors can also leave you a private note or share their own contact from your page. It lands in your inbox, and your phone number stays private.</p>
     <ul><li>Taps per day and your most opened links.</li><li>A private inbox for notes and shared contacts.</li><li>Notifications and replies from LYNQ support in one place.</li></ul></div>
-   <div class="ex-vis"><div class="mk wide"><div class="row2" style="margin-top:0"><span>Taps this month</span><span style="color:var(--pink)">128</span></div>
-    <div class="bar"><i style="width:82%"></i></div><div class="bar"><i style="width:56%"></i></div><div class="bar"><i style="width:34%"></i></div>
-    <div class="msg"><b>Ana:</b> Hi! I met you at the expo. Can we talk about a quote?</div></div></div>
+   <div class="ex-vis"><figure class="shot"><img src="assets/ex-insights.webp" width="780" height="1720" loading="lazy" alt="The Analytics screen showing taps over the last 30 days and the most clicked links"></figure></div>
   </div>
 
   <div class="ex rv">
@@ -535,9 +532,7 @@ body.terms-open{overflow:hidden}
     <p>Sign in at profile.lynq.ph with Google and edit your page whenever you like. The next tap shows the new version, so your card never goes out of date and you never reprint.</p>
     <p>A guided setup with a live preview walks you through your first page in a few minutes, and the built-in tutorial is there whenever you forget where something is.</p>
     <ul><li>Edit from any device, no serial number needed.</li><li>Manage more than one card from the same account.</li><li>Add it to your home screen like an app.</li></ul></div>
-   <div class="ex-vis"><div class="mk wide"><b style="text-align:left">Edit profile</b>
-    <div class="pl"><i></i>Name<em>Rex Belli</em></div><div class="pl"><i></i>Bio<em>Edited</em></div><div class="pl"><i></i>New link<em>+</em></div>
-    <div class="btnrow"><span>Save &amp; publish</span></div></div></div>
+   <div class="ex-vis"><figure class="shot"><img src="assets/ex-editor.webp" width="780" height="1720" loading="lazy" alt="The LYNQ editor with Appearance, About you, Contact and payment, Education, Work experience, Add a link and Business mode sections, plus the Save and publish button"></figure></div>
   </div>
  </div>
 </section>
