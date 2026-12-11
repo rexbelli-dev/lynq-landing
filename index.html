@@ -82,7 +82,7 @@ img,svg{max-width:100%}
 .phone .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:72px;height:15px;border-radius:10px;background:#000;z-index:3}
 .phone .screen{position:relative;width:100%;height:100%;border-radius:22px 22px 32px 32px;overflow:hidden;background:#0b0b0e}
 .phone .screen-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.phone iframe{position:absolute;top:0;left:0;width:390px;height:832px;border:0;transform:scale(.6205);transform-origin:0 0;background:#0b0b0e}
+.phone iframe{opacity:0;transition:opacity .35s ease;position:absolute;top:0;left:0;width:390px;height:832px;border:0;transform:scale(.6205);transform-origin:0 0;background:#0b0b0e}
 
 /* figures strip */
 .figures{background:var(--night2);color:#fff;border-top:1px solid var(--lined);border-bottom:1px solid var(--lined)}
@@ -448,7 +448,7 @@ body.terms-open{overflow:hidden}
   <div class="stage">
    <div class="stage-row">
     <div class="card-wrap"><div class="nfc-card-real" id="interactiveCard"><div class="card-brand"><i class="wm" role="img" aria-label="LYNQ"></i></div></div></div>
-    <div class="phone"><div class="notch"></div><div class="screen"><img class="screen-img" src="assets/ex-hero.webp" width="780" height="1670" alt="A LYNQ profile with the photo, name, languages, skills, Save, Call, Email and GCash buttons and a grid of links" fetchpriority="high"></div></div>
+    <div class="phone"><div class="notch"></div><div class="screen"><img class="screen-img" src="assets/ex-profile.webp" width="1080" height="2268" alt="A LYNQ profile with the cover photo, name with verified badge, languages, skills, Save, Call, Email and GCash buttons, and links" fetchpriority="high"><iframe id="previewFrame" title="Live sample LYNQ profile" tabindex="-1" aria-hidden="true"></iframe></div></div>
    </div>
   </div>
  </div>
@@ -874,6 +874,17 @@ const card = document.getElementById('interactiveCard');
   })();
 })();
 
+
+/* ---------- live sample profile in the phone ----------
+   The picture shows at once. The real profile loads quietly on top and only fades in after it says it is ready,
+   so a visitor never sees a blank or broken frame. */
+(function(){
+  const f=document.getElementById('previewFrame');if(!f)return;
+  const go=()=>{if(!f.src)f.src=APP_URL+'/?card='+PREVIEW_CARD+'&nt=1'};
+  const start=()=>('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:2500}):setTimeout(go,1200);
+  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
+  addEventListener('message',e=>{if(e.origin===APP_URL&&e.data&&e.data.lynqPreview==='ready')f.style.opacity=1});
+})();
 if (window.matchMedia('(hover: hover)').matches) {
   const wrap = card.parentElement;
   wrap.addEventListener('mousemove', e => {
