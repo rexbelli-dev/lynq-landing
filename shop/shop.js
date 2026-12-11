@@ -80,7 +80,7 @@ const pimg=id=>(PRODUCTS.find(p=>p.id===id)||{image:''}).image;
 
 /* ---------- catalog ---------- */
 function drawRules(){
-  $('rules').innerHTML=`<span><b>${peso(unitFor(false,'student_pro'))}</b> Basic &middot; <b>${peso(unitFor(false,'business'))}</b> Business &middot; <b>${peso(unitFor(false,'premium'))}</b> Premium, per card</span><span>Davao City: <b>${peso(num('ship_davao'))}</b> shipping, <b>free</b> at ${num('ship_davao_free_qty')}+ cards</span><span>Rest of Mindanao: <b>${peso(num('ship_mindanao'))}</b></span><span>Elsewhere: <b>${peso(num('ship_fee'))}</b></span><span><b>${num('ship_half_pct')}% off</b> shipping at ${num('ship_half_qty')}+ cards</span><span><b>Free shipping</b> at ${num('ship_free_qty')}+ cards</span>`;
+  $('rules').innerHTML=`<span><b>${peso(unitFor(false,'student_pro'))}</b> Basic &middot; <b>${peso(unitFor(false,'business'))}</b> Business &middot; <b>${peso(unitFor(false,'premium'))}</b> Premium, per card</span><span>Davao City: <b>${peso(num('ship_davao'))}</b> shipping, <b>free</b> at ${num('ship_davao_free_qty')}+ cards</span><span>Rest of Mindanao: <b>${peso(num('ship_mindanao'))}</b></span><span>Elsewhere: <b>${peso(num('ship_fee'))}</b></span><span><b>${num('ship_half_pct')}% off</b> shipping at ${num('ship_half_qty')}+ cards</span><span><b>Free shipping</b> at ${num('ship_free_qty')}+ cards</span><span><b>QR code</b> printed on the back of every card</span>`;
   document.querySelectorAll('.cmin').forEach(e=>e.textContent=num('custom_min'));
 }
 function drawPlans(){
