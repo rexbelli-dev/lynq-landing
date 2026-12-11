@@ -1,1 +1,142 @@
-under maintenance
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Privacy Policy | LYNQ</title>
+<meta name="description" content="How LYNQ collects, uses, stores and deletes your data, including Google sign-in data.">
+<link rel="canonical" href="https://lynq.ph/privacy">
+<meta name="theme-color" content="#09090C">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+:root{
+ --night:#09090C;--night2:#111117;--night3:#191922;--bg:#F6F6F3;--card:#fff;--ink:#0D0D12;--mut:#575762;--line:#E2E2DC;--lined:rgba(255,255,255,.11);
+ --pink:#D6248F;--pinkd:#B31A76;--pinkl:#FF5CB8;--soft:#FBE8F3;--ok:#157a3c;--no:#c62828;--warn:#b86e00;--r:14px;
+ --disp:'Inter Tight','Inter',system-ui,-apple-system,Segoe UI,sans-serif;--body:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;--mono:var(--body)}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--disp);line-height:1.12;letter-spacing:-.02em;font-weight:600}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+.wm{display:inline-block;aspect-ratio:364/72;background:currentColor;-webkit-mask:url(assets/lynq-wordmark.webp) center/contain no-repeat;mask:url(assets/lynq-wordmark.webp) center/contain no-repeat;vertical-align:middle;flex:none}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:2000}.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--pinkl);outline-offset:3px;border-radius:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;font-size:15px;line-height:1;padding:14px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn.pink{background:var(--pink);color:#fff;box-shadow:0 8px 24px -8px rgba(214,36,143,.7)}
+.btn.pink:hover{background:#e22a9c}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn.line{background:#fff;color:var(--ink);border-color:var(--line)}.btn.line:hover{border-color:var(--ink)}
+.btn.sm{padding:10px 16px;font-size:14px}
+
+/* header */
+.top{position:sticky;top:0;z-index:100;background:rgba(9,9,12,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--lined);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;color:#fff;text-decoration:none}
+.links{display:flex;gap:26px;margin-left:12px;flex:1}
+.links a{font-size:14.5px;font-weight:500;color:rgba(255,255,255,.72);text-decoration:none;transition:color .15s}
+.links a:hover{color:#fff}
+.top-cta{display:flex;align-items:center;gap:10px}
+.top-cta .signin{font-size:14.5px;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;padding:8px 6px}
+.top-cta .signin:hover{color:#fff}
+.menu-btn{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--lined);background:transparent;color:#fff;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn svg{width:20px;height:20px}
+.mobile-nav{display:none}
+
+/* footer */
+footer{background:var(--night);color:rgba(255,255,255,.62);border-top:1px solid var(--lined);padding:56px 0 40px;font-size:14.5px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid var(--lined)}
+.foot .wm{height:22px;color:#fff;margin-bottom:14px}
+.foot p{max-width:22rem}
+.foot h4{font-family:var(--mono);font-weight:500;font-size:11.5px;color:rgba(255,255,255,.45);margin-bottom:14px}
+.foot a{display:block;color:rgba(255,255,255,.78);text-decoration:none;padding:5px 0}.foot a:hover{color:#fff}
+.legalrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:13.5px}
+.legalrow .fl{display:flex;gap:20px}
+.legalrow a{color:rgba(255,255,255,.7);text-decoration:none}.legalrow a:hover{color:#fff}
+
+
+.top{position:sticky}
+.top .wrap{justify-content:space-between}
+main{background:var(--bg)}
+.doc{max-width:820px;padding-top:64px;padding-bottom:96px}
+.doc h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.03em;margin-bottom:6px}
+.doc .upd{font-size:14px;color:var(--mut);margin-bottom:28px}
+.doc h2{font-size:26px;margin:44px 0 12px;padding-top:28px;border-top:1px solid var(--line)}
+.doc h3{font-size:18px;margin:26px 0 8px}
+.doc h4{font-size:14px;margin:14px 0 4px;color:var(--pinkd);font-family:var(--body);font-weight:600}
+.doc p{color:var(--mut);font-size:16px;margin:0 0 12px;line-height:1.75}
+.doc b{color:var(--ink);font-weight:600}
+.doc ul,.doc ol{margin:6px 0 14px 22px;color:var(--mut)}
+.doc li{margin:4px 0;line-height:1.7}
+.doc a{color:var(--pinkd)}
+.doc .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:12px 0 8px}
+.doc .box p:last-child{margin-bottom:0}
+footer .wrap>span,footer .wrap{font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer{padding:36px 0}
+footer .fl{display:flex;gap:20px}footer .fl a{color:rgba(255,255,255,.75);text-decoration:none}footer .fl a:hover{color:#fff}
+@media (max-width:760px){.doc{padding-top:40px;padding-bottom:64px}.doc h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="LYNQ home"><i class="wm" style="height:22px"></i></a><a class="btn sm ghost" href="/">Back to lynq.ph</a></div></header>
+<main><div class="wrap doc"><h1>Privacy Policy</h1><p class="upd">Last updated December 11, 2026</p>
+<p>LYNQ makes NFC cards that open a personal page on any phone. This policy explains what information LYNQ collects through <b>lynq.ph</b> and <b>profile.lynq.ph</b>, how it is used and stored, and how you can have it deleted. LYNQ Systems is operated in Davao City, Philippines, by Rex Belli R. Batenga, RCrim, with co-founders Jim Michael Z. Acman and Maverick Jasper Pigao.</p>
+<h2>Google account data</h2>
+<div class="box"><p><b>What we access.</b> When you tap Continue with Google, LYNQ receives your <b>name and email address</b> (and your Google profile picture, if Google provides it). We do not ask for anything else. LYNQ does not read your Gmail, Google Drive, contacts, calendar or any other Google service.</p>
+<p><b>How we use it.</b> Only to sign you in, link a LYNQ card to your account so that only you can edit your page, show your name and email to LYNQ staff who support your card, and contact you about your card or a support request.</p>
+<p><b>How it is stored.</b> In LYNQ’s database and file storage hosted on Supabase, protected by access rules so that you can only change your own data. Google never gives LYNQ your password.</p>
+<p><b>What we never do.</b> LYNQ does not sell your Google data, does not use it for advertising, and does not share it with anyone except the service providers that run LYNQ (Supabase, Cloudflare and Google), only as needed to operate the service, or where the law requires.</p></div>
+<h2>How to delete your data</h2>
+<div class="box"><p><b>In the app:</b> sign in at profile.lynq.ph, open the menu and choose Delete profile, or Delete account. Deleting a profile erases its text and uploaded photos. Deleting your account also removes your Google sign-in record from LYNQ and your saved LYNQ contacts, and unlinks all of your cards.</p>
+<p><b>By message:</b> use the <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rexbelli.dev@gmail.com&su=LYNQ%20inquiry" target="_blank" rel="noopener">Contact us</a> link from the email address on your account and ask for deletion. We will confirm once it is done. You can also remove LYNQ’s access in your Google Account settings under Security, Third-party apps and services.</p></div>
+<h2>Full policy</h2>
+<p>This Privacy Policy is part of the <a href="/terms">LYNQ Terms of Service</a>. <b>By using LYNQ you agree to both.</b></p>
+<h3>1. Who We Are and What This Policy Covers</h3>
+<p>This Privacy Policy explains how LYNQ Systems (“LYNQ,” “we,” “us”), operated in Davao City, Philippines, collects, uses, shares and keeps information when you use the LYNQ website, shop, profiles, Cards and apps (the “Platform”). It forms part of our Terms of Service.</p>
+<p><b>1.2 Your agreement.</b> <b>By using the Platform, you agree to this Privacy Policy and consent to the collection, use, sharing and storage of your information as described here.</b> If you do not agree, please do not use the Platform.</p>
+<h3>2. Information We Collect</h3>
+<p><b>2.1 From you.</b> Your Google account name, email address and sign-in identifier; Profile information you add (name, bio, photos, cover, links, phone number, email, location, languages, skills, education, work, business information, prices, payment QR images); notes and details you send through a Profile; order details (name, phone, email, delivery address, order items, payment reference, payment screenshot, design files and notes); messages, reports and requests you send us; and referral codes.</p>
+<p><b>2.2 From visitors.</b> When a visitor leaves a note or shares their contact, we receive what they type (such as name, phone, Facebook or Instagram name, and their message) and pass it to the Profile Owner.</p>
+<p><b>2.3 Automatically.</b> Card ID and Profile views, taps and link clicks, device and browser type, language, approximate time and technical or security logs (such as IP address and error logs), and information stored in your browser (see clause 8).</p>
+<p><b>2.4 From Google.</b> When you sign in with Google, we receive your name, email address and account identifier. We do not receive your Google password and we do not read your Google contacts, mail or files.</p>
+<h3>3. How We Use Information</h3>
+<p>We use information to: set up and secure accounts and Cards; host and show Profiles; deliver notes and shared contacts to Profile Owners; process, ship and support orders; verify payments; show simple statistics to Profile Owners; send service messages and replies; prevent fraud, spam and abuse; enforce our Terms; fix and improve the Platform; keep records; and meet legal duties or respond to lawful requests.</p>
+<h3>4. What Is Public</h3>
+<p>Anything you choose to publish on your Profile (for example your name, photo, bio, links, phone number, email, location, business listings and payment QR) is public. Anyone who taps your Card, opens your link or scans your QR code can see it, copy it, save it or share it. LYNQ cannot control that. Publish only what you are comfortable sharing, and only information you have the right to share.</p>
+<h3>5. Who We Share Information With</h3>
+<p><b>5.1 Service providers.</b> We use trusted providers to run the Platform, such as database and file storage (Supabase), hosting and network (Cloudflare), Google (sign-in and email), payment channels such as GCash, and couriers for delivery. They receive only what they need to do their job and handle it under their own terms.</p>
+<p><b>5.2 Profile Owners.</b> Notes and contacts that visitors send are delivered to the Profile Owner of that Card.</p>
+<p><b>5.3 Legal and safety.</b> We may share information if we believe it is needed to follow the law or a lawful request, to enforce our Terms, or to protect the rights, safety or property of LYNQ, our users or the public.</p>
+<p><b>5.4 Business changes.</b> If LYNQ is sold, merged or reorganized, information may be transferred to the new owner.</p>
+<p><b>5.5 We do not sell your personal information.</b> We do not sell your personal information to advertisers.</p>
+<h3>6. Where Information Is Stored</h3>
+<p>Our providers may store and process information on servers outside the Philippines. By using the Platform you agree to this transfer. We take reasonable steps to keep it protected, but we cannot promise that any system is perfectly secure.</p>
+<h3>7. How Long We Keep Information</h3>
+<p>We keep information for as long as your account or Profile is active and as long as we reasonably need it for the purposes above, for orders and records, security, disputes and legal reasons. When you delete a Profile or account, we remove or de-identify the related information within a reasonable time, except what we must or may keep for orders, payments, disputes, abuse prevention or legal reasons, and what remains for a time in backups.</p>
+<h3>8. Cookies and Browser Storage</h3>
+<p>LYNQ uses your browser's local and session storage and similar tools to keep you signed in, remember that you accepted our Terms, remember your theme and language, keep your cart, keep an offline copy of Profiles you opened, and protect the Platform from abuse. You can clear this in your browser, but parts of the Platform may then stop working properly.</p>
+<p><b>8.2 Statistics.</b> We count taps and link clicks per Card so Profile Owners can see simple statistics. Taps and clicks by the Profile Owner and by LYNQ staff are not counted.</p>
+<h3>9. Your Choices and Requests</h3>
+<p>You can view and edit your Profile information in the Platform, and delete your Profile or account from the menu. You may ask us to access, correct or delete information we hold about you, or to stop using it, by contacting us (see clause 14). We may ask you to prove who you are first, may refuse requests that are unreasonable or that the law lets us refuse, and may keep information we need for the reasons in clause 7. Deleting information may stop parts of the Platform from working for you.</p>
+<h3>10. Security</h3>
+<p>We use reasonable technical and organizational measures to protect information, such as access controls and encrypted connections. No method of storage or transmission is completely secure, and we cannot guarantee absolute security. You are responsible for protecting your Google account, devices and Cards.</p>
+<h3>11. Children</h3>
+<p>The Platform is not meant for children under 13, and we do not knowingly collect their information. A person under 18 may use the Platform only with a parent's or guardian's permission, and the parent or guardian is responsible. If you believe a child has given us information without permission, contact us and we will remove it.</p>
+<h3>12. Other People's Information and Third-Party Sites</h3>
+<p>If you put another person's information on your Profile or send it through the Platform, you promise that you have their permission to do so. Links and services run by others have their own privacy practices, and this Policy does not cover them.</p>
+<h3>13. Changes to this Policy</h3>
+<p>We may update this Policy from time to time by posting the new version with a new “Last updated” date. By continuing to use the Platform after that, you accept the update.</p>
+<h3>14. Contact</h3>
+<p>To ask a question, make a request or report a concern about your information, use the Contact us button on lynq.ph or the Report a problem button in the app, and include your name, the email you use to sign in, and your Card ID or order number.</p>
+<h2>Contact</h2><p>Use the <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rexbelli.dev@gmail.com&su=LYNQ%20inquiry" target="_blank" rel="noopener">Contact us</a> link on this page.</p></div></main>
+<footer><div class="wrap"><span>&copy; 2026 LYNQ Systems. All rights reserved.</span><span class="fl"><a href="/">Home</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=rexbelli.dev@gmail.com&su=LYNQ%20inquiry" target="_blank" rel="noopener">Contact us</a></span></div></footer>
+</body>
+</html>
