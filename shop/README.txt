@@ -7,8 +7,8 @@ shop.html (next to index.html), shop/shop.css, shop.js    the page itself (no ne
 
 PRICES AND RULES (live, no upload needed)
 In Admin > Orders > Shop settings (founders only), or in Supabase > Table Editor > shop_settings:
-  price 250            price per card
-  custom_price 250     price per card, customized design
+  price 247            Basic price per card (Business = price + plan_business_add 94 = 341, Premium = price + plan_premium_add 190 = 437)
+  custom_price 247     Basic price per card, customized design (plan add-ons apply too)
   ship_davao 30        shipping within Davao City (1 card)
   ship_davao_free_qty 2   Davao City: this many cards or more = free shipping
   ship_mindanao 60     shipping to the rest of Mindanao

@@ -54,3 +54,22 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--pink);outline-of
 .plopt input{accent-color:var(--pink);flex:none}
 .plopt span{display:grid;gap:2px;flex:1;min-width:0}.plopt small{color:var(--mut);font-size:12.5px}
 .plopt em{font-style:normal;font-weight:800;white-space:nowrap}
+
+/* ---- plan cards on the shop page ---- */
+.sech{font-size:20px;margin:26px 0 4px}.secp{color:var(--mut);font-size:14px;margin-bottom:14px}
+.plc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+@media(max-width:860px){.plc-grid{grid-template-columns:1fr}}
+.plc{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.plc.on{border-color:var(--pink);box-shadow:0 14px 34px -18px rgba(214,36,143,.7)}
+.plc.best{background:linear-gradient(180deg,#fff,var(--soft))}
+.plc h3{font-family:var(--disp);font-size:22px;font-weight:600}
+.plc .tg{color:var(--mut);font-size:13.5px;min-height:38px}
+.plc .pp{font-family:var(--disp);font-size:34px;font-weight:600;letter-spacing:-.03em;margin:4px 0 8px}.plc .pp small{font-size:12.5px;font-weight:400;color:var(--mut);letter-spacing:0}
+.plc ul{list-style:none;display:grid;gap:7px;font-size:14px;margin:4px 0 16px;flex:1}
+.plc li{display:flex;gap:8px;align-items:flex-start}.plc li i{font-style:normal;flex:none;width:18px;height:18px;border-radius:50%;background:var(--pink);color:#fff;font-size:11px;display:grid;place-items:center;margin-top:2px}
+.plc li.no{color:#9a9aa3}.plc li.no i{background:#e4e4de;color:#9a9aa3}.plc li b{color:var(--pinkd);font-weight:600}
+.plc .ribbon{position:absolute;top:-11px;right:16px;background:var(--night);color:#fff;font-size:11.5px;font-weight:600;padding:3px 11px;border-radius:20px}
+.btn.full{width:100%}
+.lsel{margin-top:6px;padding:6px 8px;font-size:13px;border-radius:8px;width:auto;max-width:100%}
+.split{background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 4px}.split small{display:block;color:var(--pinkd);font-size:12.5px;margin-bottom:8px}
+.chipb{background:#fff;border:1px solid var(--pink);color:var(--pinkd);border-radius:20px;padding:5px 12px;font-size:13px;font-weight:600;margin:0 6px 4px 0}.chipb:hover{background:var(--pink);color:#fff}

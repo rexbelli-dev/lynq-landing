@@ -10,7 +10,7 @@ const SHOP={
   ADMIN_KEY:'PASTE_NEW_ADMIN_PROJECT_PUBLISHABLE_KEY',
   QR_IMAGE:'/shop/assets/gcash-qr.png',        // your GCash QR picture
   CONTACT_URL:'https://m.me/cm/o9AXOlYLAw4_DUXC/',  // where customers can message you
-  DEFAULTS:{price:250,custom_price:250,ship_fee:100,ship_mindanao:60,ship_davao:30,ship_davao_free_qty:2,ship_half_qty:3,ship_half_pct:50,ship_free_qty:5,custom_min:5,referral_off:10,plan_business_add:100,plan_premium_add:200,gcash_name:'LYNQ',gcash_number:''},
+  DEFAULTS:{price:247,custom_price:247,ship_fee:100,ship_mindanao:60,ship_davao:30,ship_davao_free_qty:2,ship_half_qty:3,ship_half_pct:50,ship_free_qty:5,custom_min:5,referral_off:10,plan_business_add:94,plan_premium_add:190,gcash_name:'LYNQ',gcash_number:''},
   /* ZIP code suggestions. Typing a city that contains one of these words fills in the ZIP.
      Add more lines in the same style. */
   ZIP:{'davao city':'8000','manila':'1000','quezon city':'1100','makati':'1200','pasig':'1600','cebu city':'6000','cagayan de oro':'9000','iloilo city':'5000','baguio':'2600','zamboanga city':'7000','general santos':'9500','butuan':'8600','tagum':'8100'}
