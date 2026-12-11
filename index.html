@@ -81,6 +81,7 @@ img,svg{max-width:100%}
 .phone{position:relative;flex:none;width:262px;height:562px;border-radius:40px;padding:31px 9px 9px;background:linear-gradient(160deg,#2b2b36,#0c0c10);box-shadow:0 40px 80px -28px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12);z-index:2}
 .phone .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:72px;height:15px;border-radius:10px;background:#000;z-index:3}
 .phone .screen{position:relative;width:100%;height:100%;border-radius:22px 22px 32px 32px;overflow:hidden;background:#0b0b0e}
+.phone .screen-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .phone iframe{position:absolute;top:0;left:0;width:390px;height:832px;border:0;transform:scale(.6205);transform-origin:0 0;background:#0b0b0e}
 
 /* figures strip */
@@ -447,7 +448,7 @@ body.terms-open{overflow:hidden}
   <div class="stage">
    <div class="stage-row">
     <div class="card-wrap"><div class="nfc-card-real" id="interactiveCard"><div class="card-brand"><i class="wm" role="img" aria-label="LYNQ"></i></div></div></div>
-    <div class="phone"><div class="notch"></div><div class="screen"><iframe id="previewFrame" title="Sample LYNQ profile" loading="lazy"></iframe></div></div>
+    <div class="phone"><div class="notch"></div><div class="screen"><img class="screen-img" src="assets/ex-hero.webp" width="780" height="1670" alt="A LYNQ profile with the photo, name, languages, skills, Save, Call, Email and GCash buttons and a grid of links" fetchpriority="high"></div></div>
    </div>
   </div>
  </div>
@@ -505,9 +506,9 @@ body.terms-open{overflow:hidden}
 
   <div class="ex flip rv">
    <div class="ex-copy"><span class="tag">Sharing</span><h3>Share it with a tap, a link or a QR code</h3>
-    <p>Hold your NFC card to the back of a phone and your page opens. No Bluetooth, no pairing, nothing to install. If the other phone has no NFC, they can scan your QR code or open your link, and they land on the same page.</p>
+    <p>Hold your NFC card to the back of a phone and your page opens. No Bluetooth, no pairing, nothing to install. Every LYNQ card also has a QR code printed on the back, so a phone without NFC can simply scan it and land on the same page. They can also open your link.</p>
     <p>Because the card only points to your page, it keeps working even after you change your job, your number or your links. You never need to print a new one.</p>
-    <ul><li>Works on iPhone and most Android phones.</li><li>Your own QR code and link are ready to send in chat or print on a poster.</li><li>Lost the card? Switch it off in one tap from your account.</li></ul></div>
+    <ul><li>Works on iPhone and most Android phones, and on any phone camera through the QR code on the back of the card.</li><li>Your own QR code and link are ready to send in chat or print on a poster.</li><li>Lost the card? Switch it off in one tap from your account.</li></ul></div>
    <div class="ex-vis"><figure class="shot"><img src="assets/ex-share.webp" width="780" height="1720" loading="lazy" alt="The Share profile screen with a QR code and a Share button"></figure></div>
   </div>
 
@@ -534,7 +535,15 @@ body.terms-open{overflow:hidden}
     <ul><li>Edit from any device, no serial number needed.</li><li>Manage more than one card from the same account.</li><li>Add it to your home screen like an app.</li></ul></div>
    <div class="ex-vis"><figure class="shot"><img src="assets/ex-editor.webp" width="780" height="1720" loading="lazy" alt="The LYNQ editor with Appearance, About you, Contact and payment, Education, Work experience, Add a link and Business mode sections, plus the Save and publish button"></figure></div>
   </div>
- </div>
+ 
+  <div class="ex flip rv">
+   <div class="ex-copy"><span class="tag">Two-way sharing</span><h3>Let people share their contact back</h3>
+    <p>When someone taps your card or scans the QR code on the back, they see your page and a friendly panel that asks them to share their own contact with you. It is optional, so nobody is forced, and it only takes a few seconds.</p>
+    <p>They type their name and one way to reach them, such as a phone number, email, Facebook or Instagram. It goes straight to your private inbox, so you can follow up with every person you meet.</p>
+    <ul><li>Optional for the visitor, and they can fold it away.</li><li>Lands in your inbox. Your own phone number stays private.</li><li>Works for NFC taps and for QR scans, on any phone.</li></ul></div>
+   <div class="ex-vis"><figure class="shot"><img src="assets/ex-visitor.webp" width="780" height="1670" loading="lazy" alt="A LYNQ profile with the Share your contact with the profile owner panel open, asking for a name and a phone number"></figure></div>
+  </div>
+</div>
 </section>
 
 <section id="uses">
@@ -638,7 +647,7 @@ body.terms-open{overflow:hidden}
    <details><summary>What is the difference between Basic, Business and Premium?</summary><div class="ans">Basic (₱247) gives you 3 links, themes, education and work, your QR code and the contact inbox. Business (₱341) adds 6 links, Business mode with prices and photos, a Book or Order button, analytics and a Business badge. Premium (₱437) adds unlimited links, any custom color, a Premium badge and two profiles on one card. Every plan includes the NFC card.</div></details>
    <details><summary>Can I upgrade my plan later?</summary><div class="ans">Yes. Open the menu on your profile, choose the plan and pay only the difference by GCash: ₱94 from Basic to Business, ₱190 from Basic to Premium, ₱96 from Business to Premium. Plans cannot be downgraded.</div></details>
    <details><summary>Can one order have cards on different plans?</summary><div class="ans">Yes. In the shop, set the plan for each card in your cart. Customized card orders start at 5 cards in total, and the cards in that group can be on different plans.</div></details>
-   <details><summary>Will my phone work with LYNQ?</summary><div class="ans">Almost every iPhone from the XS onward and most Android phones with NFC work. To confirm yours, <a onclick="openCheck()">use the phone check</a>.</div></details>
+   <details><summary>Will my phone work with LYNQ?</summary><div class="ans">Almost every iPhone from the XS onward and most Android phones with NFC work. To confirm yours, <a onclick="openCheck()">use the phone check</a>. A phone without NFC can still open your page: every LYNQ card has a QR code printed on the back, so they just scan it with the camera.</div></details>
    <details><summary>How do I claim and set up my card?</summary><div class="ans">Tap the card to the back of an iPhone or Android phone. When the page loads, select Sign In at the bottom and connect your Google account. This links the card to your profile permanently.</div></details>
    <details><summary>Can I open my profile from a computer?</summary><div class="ans">Yes. Go to <a href="https://profile.lynq.ph">profile.lynq.ph</a>, sign in with the Google account you used to claim your card, and choose the card you want to open. You do not need the card or its serial number.</div></details>
    <details><summary>Can I change my information after I receive the card?</summary><div class="ans">Yes, at any time. Sign in, tap Edit at the bottom of your page, make your changes and press Save &amp; Publish. The next tap shows the updated page.</div></details>
@@ -830,12 +839,7 @@ document.documentElement.classList.add('js');
 /* ---- ADDRESSES ---- */
 const APP_URL = 'https://profile.lynq.ph';
 const PREVIEW_CARD = 'LYNQ-9A8MQAP5';
-/* the sample profile is a whole app: load it after the page is ready and idle, so scrolling and tapping stay smooth */
-(function(){
-  const f=document.getElementById('previewFrame'),go=()=>{if(!f.src)f.src=APP_URL+'/?card='+PREVIEW_CARD+'&nt=1'};
-  const start=()=>('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:2500}):setTimeout(go,1200);
-  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
-})();
+
 
 const card = document.getElementById('interactiveCard');
 
@@ -1158,7 +1162,7 @@ function choosePhone(p) {
       '<p>To be sure, open Settings and search for \u201cNFC\u201d, or check the spec sheet on the box. Questions? Contact us at ' + CONTACT_TEXT + '.</p>';
   } else {
     msg = '<p>' + p.display + ' does not have NFC, so it cannot open a LYNQ card by tapping.</p>' +
-      '<p>People with compatible phones can still tap your card, and you can share your page link with anyone. For your own setup, a friend\u2019s compatible phone works too, or contact us at ' + CONTACT_TEXT + ' and we will help.</p>';
+      '<p>Every LYNQ card also has a QR code printed on the back, so this phone can simply scan it with the camera to open any LYNQ page. People with compatible phones can still tap your card, and you can share your page link with anyone. For your own setup, a friend\u2019s compatible phone works too, or contact us at ' + CONTACT_TEXT + ' and we will help.</p>';
   }
   el.className = 'check-result ' + p.status;
   el.innerHTML = (p.tag ? '<div class="res-tag">' + p.tag + '</div>' : '') + '<div class="res-head"><i class="dot ' + p.status + '"></i><span class="res-word ' + p.status + '">' + NFC_WORD[p.status] + '</span></div>' +
