@@ -830,7 +830,12 @@ document.documentElement.classList.add('js');
 /* ---- ADDRESSES ---- */
 const APP_URL = 'https://profile.lynq.ph';
 const PREVIEW_CARD = 'LYNQ-9A8MQAP5';
-document.getElementById('previewFrame').src = APP_URL + '/?card=' + PREVIEW_CARD + '&nt=1';
+/* the sample profile is a whole app: load it after the page is ready and idle, so scrolling and tapping stay smooth */
+(function(){
+  const f=document.getElementById('previewFrame'),go=()=>{if(!f.src)f.src=APP_URL+'/?card='+PREVIEW_CARD+'&nt=1'};
+  const start=()=>('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:2500}):setTimeout(go,1200);
+  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
+})();
 
 const card = document.getElementById('interactiveCard');
 
