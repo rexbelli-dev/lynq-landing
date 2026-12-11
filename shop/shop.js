@@ -254,6 +254,7 @@ async function place(e){
   const zip=$('zip').value.trim();if(zip&&!/^\d{4}$/.test(zip))return bad('zip','Postal codes have 4 digits.');
   if(c.custom&&!$('designFile').files[0])return err.textContent='Please upload your design image.';
   if(!$('proofFile').files[0])return err.textContent='Please upload your GCash payment screenshot.';
+  if(!$('agree').checked){$('agreeBox').classList.add('bad');$('agreeBox').scrollIntoView({block:'center'});return err.textContent='Please tick the box to agree to the Terms and Privacy Policy.'}
   const btn=$('placeBtn');btn.disabled=true;btn.textContent='Sending your order...';
   try{
     const proof=await upload('proof',$('proofFile').files[0]);
